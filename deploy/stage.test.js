@@ -70,11 +70,16 @@ describe("deploy/stage.js", () => {
     }
   });
 
-  it("refuses builds missing required files without touching the existing site", () => {
+  it("refuses builds missing required files or substituting a directory without touching the existing site", () => {
     const build = validBuild();
     rmSync(join(build, "404.html"));
     const site = makeDir({ "index.html": "served" });
 
+    assert.throws(() => stage(build, site, HEADERS), /missing required files: 404\.html/);
+    assert.deepEqual(listFiles(site), ["index.html"]);
+
+    // An empty directory named 404.html must also fail closed.
+    mkdirSync(join(build, "404.html"));
     assert.throws(() => stage(build, site, HEADERS), /missing required files: 404\.html/);
     assert.deepEqual(listFiles(site), ["index.html"]);
   });

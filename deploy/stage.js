@@ -36,8 +36,8 @@ export function stage(
   headers,
   { maxAssetBytes = MAX_ASSET_BYTES, maxAssetFiles = MAX_ASSET_FILES } = {},
 ) {
-  if (!existsSync(build)) {
-    throw new Error(`${build} does not exist: run npm run build`);
+  if (!statSync(build, { throwIfNoEntry: false })?.isDirectory()) {
+    throw new Error(`${build} does not exist or is not a directory: run npm run build`);
   }
 
   const own = CLOUDFLARE_FILES.filter((file) => existsSync(join(build, file)));
@@ -47,7 +47,9 @@ export function stage(
     );
   }
 
-  const missing = REQUIRED_FILES.filter((file) => !existsSync(join(build, file)));
+  const missing = REQUIRED_FILES.filter(
+    (file) => !statSync(join(build, file), { throwIfNoEntry: false })?.isFile(),
+  );
   if (missing.length) {
     throw new Error(`${build} is missing required files: ${missing.join(", ")}`);
   }
