@@ -26,7 +26,9 @@ jobs:
           cache: "npm"
 
       - name: Validate package release ages
-        run: node scripts/verify-package-release-ages.cjs --days 7
+        run: |
+          node scripts/verify-package-release-ages.cjs --days 7
+          node scripts/verify-package-release-ages.cjs --days 7 --lockfile deploy/package-lock.json --exceptions deploy/.npm-release-age-exceptions.json
 
       - name: Pin npm
         run: npm install --global npm@11.18.0 --ignore-scripts
@@ -40,3 +42,6 @@ jobs:
 
       - name: Build, test, and validate links
         run: npm run verify
+
+      - name: Stage build for Cloudflare
+        run: node deploy/stage.js

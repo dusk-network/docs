@@ -1,0 +1,12 @@
+{
+  "name": "dusk-docs-deploy",
+  "private": true,
+  "type": "module",
+  "description": "Isolated Wrangler CLI for deploying dusk-docs to Cloudflare Workers Static Assets.",
+  "dependencies": {
+    "wrangler": "4.153.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}
