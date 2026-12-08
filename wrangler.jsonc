@@ -1,0 +1,16 @@
+{
+  // deploy/site/ is what's served: the Astro build, staged by deploy/stage.js
+  // beside deploy/site/_headers. Deployed as main is pushed once the
+  // DEPLOY_CLOUDFLARE repository variable is "true" (.github/workflows/deploy.yml).
+  "name": "dusk-docs",
+  "account_id": "73fe1e33bc30f9350533005be8c1d297",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./deploy/site",
+    "not_found_handling": "404-page"
+  },
+  // Serve only on docs.dusk.network, never on workers.dev or preview URLs.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "docs.dusk.network", "custom_domain": true }]
+}

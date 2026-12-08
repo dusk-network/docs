@@ -1,5 +1,8 @@
 # build output
 dist/
+# staged Cloudflare site (deploy/stage.js)
+/deploy/site/
+.wrangler/
 # generated types
 .astro/
 
