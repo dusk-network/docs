@@ -1,21 +1,21 @@
 ---
 title: Dusk Connect
-description: Connect Dusk applications to compatible wallet extensions with @dusk/connect.
+description: Connect Dusk applications to compatible wallet extensions with @dusk-network/connect.
 ---
 
-Dusk Connect (`@dusk/connect`) is the wallet integration layer for browser dApps on Dusk. It discovers compatible wallet extensions, requests profile access, tracks the active wallet and network, and sends user-approved transactions through the selected wallet.
+Dusk Connect (`@dusk-network/connect`) is the wallet integration layer for browser dApps on Dusk. It discovers compatible wallet extensions, requests profile access, tracks the active wallet and network, and sends user-approved transactions through the selected wallet.
 
-The SDK is framework-agnostic, typed, and has no runtime dependencies. An optional modal and `<dusk-connect-button>` are available from `@dusk/connect/ui`.
+The SDK is framework-agnostic, typed, and has no third-party runtime dependencies. An optional modal and `<dusk-connect-button>` are available from `@dusk-network/connect/ui`.
 
 ## Install
 
-Dusk Connect is published on JSR:
+Dusk Connect is published on npm:
 
 ```bash
-npx jsr add @dusk/connect
+npm install @dusk-network/connect
 ```
 
-For Deno:
+For Deno, use the same SDK from JSR, where it is named `@dusk/connect`:
 
 ```bash
 deno add jsr:@dusk/connect
@@ -23,23 +23,9 @@ deno add jsr:@dusk/connect
 
 ## Connect a wallet
 
-`createDuskWallet()` starts wallet discovery and exposes a reactive view of the connection:
+`createDuskWallet()` discovers compatible wallets, and `wallet.connect()` requests profile access from the wallet the user selects. Use `wallet.subscribe()` to keep your app in sync when the active profile, account access, or network changes.
 
-```js
-import { createDuskWallet } from "@dusk/connect";
-
-const wallet = createDuskWallet();
-await wallet.ready();
-
-if (wallet.state.availableProviders.length > 1 && !wallet.state.providerId) {
-  await wallet.selectProvider(wallet.state.availableProviders[0].uuid);
-}
-
-const profiles = await wallet.connect();
-console.log(profiles[0]);
-```
-
-`wallet.connect()` opens the selected wallet's approval flow. The wallet state updates when the user changes profile, account access, or network. Use `wallet.subscribe()` to update application state reactively.
+See the [`@dusk-network/connect` README](https://github.com/dusk-network/app-core/tree/main/packages/connect) for current code examples.
 
 ## Where it fits
 
@@ -57,7 +43,7 @@ The [Dusk Wallet Extension](/developer/integrations/wallet-extension/) is the fi
 
 ## Next steps
 
-- [Dusk Connect repository and API reference](https://github.com/dusk-network/connect)
+- [Dusk Connect repository and API reference](https://github.com/dusk-network/app-core/tree/main/packages/connect)
 - [Dusk Wallet Extension](/developer/integrations/wallet-extension/)
 - [Transaction Lifecycle](/developer/integrations/tx-lifecycle/)
 - [W3sper SDK](/developer/integrations/w3sper/)
