@@ -34,14 +34,15 @@ If you are building the application side, start with Dusk Connect. If you are te
 
 ## Connect from a dApp
 
-Use `@dusk/connect` to discover the extension and request profile access. This also handles multiple compatible Dusk wallets without binding the application to this extension:
+Use `@dusk-network/connect` to discover the extension and request profile access. This also handles multiple compatible Dusk wallets without binding the application to this extension:
 
 ```js
-import { createDuskWallet } from "@dusk/connect";
+import { createDuskWallet } from "@dusk-network/connect";
 
 const wallet = createDuskWallet();
-await wallet.ready();
-const profiles = await wallet.connect();
+
+// Call this from a click handler, once a wallet is selected.
+const connectWallet = () => wallet.connect();
 ```
 
 See [Dusk Connect](/developer/integrations/dusk-connect/) for installation, provider selection, and application integration. The extension still exposes the lower-level Dusk provider API for wallet authors and specialized integrations:
