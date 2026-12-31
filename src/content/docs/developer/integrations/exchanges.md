@@ -11,7 +11,7 @@ Exchange integrations should use Moonlight, Dusk's public account model. Phoenix
 |---|---|
 | Archive Rusk node | Supplies finalized Moonlight history and deterministic backfills |
 | Deposit scanner | Filters accepted deposit types, writes idempotent credits, and advances block checkpoints |
-| Custody ledger | Maps accounts or memos to customers and reconciles on-chain balances |
+| Custody ledger | Maps accounts or memos to customers and reconciles onchain balances |
 | Signing service | Protects keys, serializes Moonlight nonces, builds transactions, and stores signed bytes before submission |
 | Broadcast node | Pre-verifies, propagates, and reports local mempool and ledger state |
 

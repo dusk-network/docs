@@ -60,7 +60,7 @@ The Dusk L1 transaction and DuskEVM credit occur on different layers and may not
 
 ## Withdraw to Dusk L1
 
-A withdrawal requires three on-chain actions: initiate it on DuskEVM, prove it on the Dusk L1, and finalize it on the Dusk L1.
+A withdrawal requires three onchain actions: initiate it on DuskEVM, prove it on the Dusk L1, and finalize it on the Dusk L1.
 
 ### 1. Initiate the withdrawal
 

@@ -19,7 +19,7 @@ For economic model rationale and assumptions, see the <a href="https://github.co
 
 ## What DUSK is used for
 
-- **Gas**: pay for transactions and on-chain execution.
+- **Gas**: pay for transactions and onchain execution.
 - **Staking**: secure the network and earn rewards.
 
 ## Fees and gas

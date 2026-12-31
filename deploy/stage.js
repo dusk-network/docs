@@ -1,5 +1,5 @@
 /**
- * Stages dist/ into deploy/site/ beside deploy/site/_headers for Cloudflare
+ * Stages dist/ into deploy/site/ with _headers and _redirects for Cloudflare
  * Workers Static Assets (wrangler.jsonc), enforcing fail-closed build and
  * asset-limit invariants before modifying deploy/site/.
  */
@@ -22,7 +22,7 @@ const CLOUDFLARE_FILES = ["_headers", "_redirects", ".assetsignore"];
 
 /**
  * Copies `build` to `site` after validating required files, absence of
- * Cloudflare control files, asset size/count limits, and `headers`.
+ * Cloudflare control files, asset size/count limits, and the deployment rules.
  *
  * @param {string} build
  * @param {string} site
@@ -43,7 +43,7 @@ export function stage(
   const own = CLOUDFLARE_FILES.filter((file) => existsSync(join(build, file)));
   if (own.length) {
     throw new Error(
-      `${build} contains ${own.join(" and ")}, which would override deploy/headers`,
+      `${build} contains ${own.join(" and ")}, which would override deployment rules`,
     );
   }
 
@@ -58,10 +58,10 @@ export function stage(
     entry.isFile(),
   );
 
-  // Reserve 1 slot for the generated _headers file.
-  if (entries.length + 1 > maxAssetFiles) {
+  // Reserve space for both Cloudflare control files.
+  if (entries.length + 2 > maxAssetFiles) {
     throw new Error(
-      `${build} has ${entries.length} files (+ _headers), over Cloudflare's ${maxAssetFiles}-file limit`,
+      `${build} has ${entries.length} files (+ _headers and _redirects), over Cloudflare's ${maxAssetFiles}-file limit`,
     );
   }
 
@@ -76,6 +76,7 @@ export function stage(
     }
   }
 
+  const redirects = readFileSync(new URL("redirects", import.meta.url), "utf8");
   const headerText = readFileSync(headers, "utf8");
   if (!/^\/\*$/mu.test(headerText)) {
     throw new Error(`${headers} has no /* rule`);
@@ -84,7 +85,7 @@ export function stage(
   rmSync(site, { force: true, recursive: true });
   cpSync(build, site, { recursive: true });
   writeFileSync(join(site, "_headers"), headerText);
-
+  writeFileSync(join(site, "_redirects"), redirects);
   return site;
 }
 
@@ -95,7 +96,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       fileURLToPath(new URL("site", import.meta.url)),
       fileURLToPath(new URL("headers", import.meta.url)),
     );
-    console.log(`Staged dist/ at ${relative(process.cwd(), to)}/ with _headers`);
+    console.log(`Staged dist/ at ${relative(process.cwd(), to)}/ with _headers and _redirects`);
   } catch (error) {
     console.error(error.message);
     process.exit(1);

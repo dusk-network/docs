@@ -13,7 +13,7 @@ At a high level:
 | **Rusk** | The Rust node implementation for the Dusk L1 | Live on mainnet | [HTTP API](/developer/integrations/http-api/), <a href="https://github.com/dusk-network/rusk/" target="_blank" rel="noreferrer">GitHub</a> |
 | **DuskVM** | Rust/WASM smart-contract execution directly on the Dusk L1 | Live on mainnet | [DuskVM deep dive](/learn/deep-dive/dusk-vm/), [DuskVM contracts](/developer/duskvm/overview/) |
 | **DuskEVM** | OP Stack-based EVM execution settled through DuskDS | Live on public testnet | [DuskEVM overview](/learn/dusk-evm/), [DuskEVM quickstart](/developer/duskevm/quickstart/) |
-| **Citadel 2** | Identity and access primitives for selective disclosure | Live and usable | [Digital Identity protocol](/developer/digital-identity/protocol/) |
+| **Citadel** | Identity and access primitives for selective disclosure | Live and usable | [Digital Identity protocol](/developer/digital-identity/protocol/) |
 
 ## Capability and product status
 
@@ -27,7 +27,7 @@ This status map separates available protocol capabilities from products that are
 | **Forge** | Live and usable DuskVM contract framework and code-generation tool |
 | **Hedger** | Live on the public DuskEVM testnet |
 | **Zedger** | Paused in favor of Hedger |
-| **Citadel 2** | Live and usable identity and selective-disclosure protocol |
+| **Citadel** | Live and usable identity and selective-disclosure protocol |
 | **XSC** | Live confidential security-contract technology on the Dusk L1 |
 | **Delivery versus payment (DvP)** | Live Dusk L1 contract capability for coordinating asset and payment legs |
 | **Dusk Trade** | Being built |
@@ -54,7 +54,7 @@ At a high level, each round goes through three steps:
 - **Validation** – a committee checks the block’s validity.
 - **Ratification** – another committee confirms the validation outcome and finalizes the block.
 
-For the full protocol specification and security analysis (including committee selection, finality, and slashing), see Section 3 “Consensus mechanism” of the [Dusk Whitepaper (2024)](https://dusk.network/media/Dusk_Whitepaper_2024_4db72f92a1.pdf).
+For the full protocol specification and security analysis (including committee selection, finality, and slashing), see Section 3 “Consensus mechanism” of the [Dusk Whitepaper (2024)](https://dusk.network/media/Dusk_Whitepaper_2024_ad30509752.pdf).
 
 ### Transactions in DuskDS
 
@@ -110,7 +110,7 @@ Zedger and Hedger are protocols for issuing and managing regulated assets with b
 
 ![Citadel](../../../assets/citadel.gif)
 
-Citadel 2 is Dusk’s live identity and access protocol. It supports selective disclosure so users can prove attributes (e.g. residency, age bracket, accreditation) without revealing more than necessary.
+Citadel is Dusk’s live identity and access protocol. It supports selective disclosure so users can prove attributes (e.g. residency, age bracket, accreditation) without revealing more than necessary.
 
 [Deep dive into Citadel](/developer/digital-identity/protocol) 
 

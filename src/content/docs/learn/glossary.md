@@ -55,7 +55,7 @@ Hedger is the live evolution of Zedger, available on the public DuskEVM testnet.
 
 #### Stake Abstraction (Hyperstaking)
 
-Stake abstraction (also called hyperstaking) is a live, permissionless capability that lets smart contracts participate in staking and manage rewards with on-chain logic.
+Stake abstraction (also called hyperstaking) is a live, permissionless capability that lets smart contracts participate in staking and manage rewards with onchain logic.
 
 See: [Stake Abstraction](/learn/hyperstaking).
 

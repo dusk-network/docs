@@ -26,7 +26,7 @@ Direct staking gives you protocol rewards and responsibility for operating a pro
 
 ### Use a staking pool
 
-Third-party services and on-chain pools can stake without requiring you to operate a node. Their yield, withdrawal rules, custody model, operator risk, and smart-contract risk are separate from the base protocol.
+Third-party services and onchain pools can stake without requiring you to operate a node. Their yield, withdrawal rules, custody model, operator risk, and smart-contract risk are separate from the base protocol.
 
 Evaluate the provider independently before depositing. Developers building staking pools should see [Stake Abstraction](/learn/hyperstaking/).
 

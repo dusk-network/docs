@@ -73,12 +73,12 @@ Forge compiles the same source into two artifacts using mutually exclusive contr
 
 | Build | Runs | Purpose |
 |---|---|---|
-| `contract` | On-chain in DuskVM | Contract logic and persisted state |
+| `contract` | Onchain in DuskVM | Contract logic and persisted state |
 | `data-driver` | Off-chain | Schema and JSON-to-`rkyv` encoding and decoding |
 
 Forge projects can expose this second build through either a `data-driver` or `data-driver-js` Cargo feature. The generated template uses `data-driver-js`, which extends the data-driver feature with allocator exports for browser tooling.
 
-The data driver lets wallets, explorers, and SDKs work with readable values without duplicating a contract's binary encoding. It is not deployed as the on-chain contract artifact.
+The data driver lets wallets, explorers, and SDKs work with readable values without duplicating a contract's binary encoding. It is not deployed as the onchain contract artifact.
 
 An application can load the data-driver WASM directly. To make JSON encoding and decoding available through a Rusk node's contract routes, the contract owner can register the driver with that node:
 

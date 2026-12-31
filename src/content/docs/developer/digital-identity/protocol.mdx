@@ -1,11 +1,11 @@
 ---
-title: Citadel 2
-description: Learn the core idea behind Citadel 2, Dusk's privacy-preserving identity and access protocol.
+title: Citadel
+description: Learn the core idea behind Citadel, Dusk's privacy-preserving identity and access protocol.
 ---
 
-Citadel 2 is an enhanced version of Dusk's self-sovereign identity protocol. It lets someone prove they hold a valid credential, called a license, without putting their personal details or the exact license they used on-chain.
+Citadel is Dusk's self-sovereign identity protocol. It lets someone prove they hold a valid credential, called a license, without putting their personal details or the exact license they used onchain.
 
-**Current availability:** Citadel 2 is live and usable. Developers can deploy their own license contracts and use the wallet tooling linked below.
+**Current availability:** Citadel is live and usable. Developers can deploy their own license contracts and use the wallet tooling linked below.
 
 ## The core idea
 
@@ -21,9 +21,9 @@ That last point matters: Citadel proves that the session is cryptographically va
 
 ## What stays private
 
-Citadel 2 is designed so that personal attributes are not written to the blockchain. The on-chain session does not reveal the user's wallet key, the license used, the LP key, the SP key, the signed attributes, or the Merkle proof path. If a service needs to learn or verify an attribute, the user discloses or proves only what that service's policy requires.
+Citadel is designed so that personal attributes are not written to the blockchain. The onchain session does not reveal the user's wallet key, the license used, the LP key, the SP key, the signed attributes, or the Merkle proof path. If a service needs to learn or verify an attribute, the user discloses or proves only what that service's policy requires.
 
-## Using Citadel 2
+## Using Citadel
 
 Developers can deploy their own Citadel license contract on Dusk. The Citadel repository includes the Rust core library, the license contract, and `zk-citadel-wallet`, a wallet-backed CLI/TUI for deploying a contract, requesting and issuing licenses, using a license, listing saved session cookies, and verifying sessions.
 
@@ -33,6 +33,6 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 <CardGrid>
     <LinkCard title="GitHub Repository" icon="github" href="https://github.com/dusk-network/citadel/"/>
-    <LinkCard title="Specification" icon="pencil" href="https://github.com/dusk-network/citadel/blob/main/docs/specs.md" description="Full Citadel 2 protocol specification."/>
+    <LinkCard title="Specification" icon="pencil" href="https://github.com/dusk-network/citadel/blob/main/docs/specs.md" description="Full Citadel protocol specification."/>
     <LinkCard title="Wallet CLI/TUI" icon="terminal" href="https://github.com/dusk-network/citadel/tree/main/wallet" description="Deploy and interact with Citadel contracts."/>
 </CardGrid>

@@ -3,7 +3,7 @@ title: Stake Abstraction
 description: Stake Abstraction (Hyperstaking) lets smart contracts stake DUSK. This page includes the technical integration guide.
 ---
 
-Stake Abstraction (Hyperstaking) lets **smart contracts** participate in staking on Dusk. This enables on-chain staking pools and other programmable staking logic.
+Stake Abstraction (Hyperstaking) lets **smart contracts** participate in staking on Dusk. This enables onchain staking pools and other programmable staking logic.
 
 **Current availability:** Hyperstaking is live and permissionless. Any developer can deploy a Dusk smart contract that uses the capability. [Sozu](https://x.com/sozu_dusk) is one live example.
 

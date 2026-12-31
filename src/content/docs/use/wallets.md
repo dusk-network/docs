@@ -16,10 +16,10 @@ Choose a wallet based on how you plan to use Dusk.
 
 Dusk Wallet is the official self-custodial browser extension. It manages public and shielded DUSK, connects to compatible applications, and presents connection, transaction, and signature requests for approval.
 
-Install it from the official listing for your browser:
+Before installing Dusk Wallet, check the publisher and the URL of the store listing.
 
-- [Chrome Web Store](https://chromewebstore.google.com/detail/dusk-wallet/gcbboponngpmioapekmkajmffefaacld)
-- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/dusk-wallet/)
+- The [Chrome Web Store](https://chromewebstore.google.com/detail/dusk-wallet/gcbboponngpmioapekmkajmffefaacld) lists **Dusk Network B.V.** as the developer. The extension ID is `gcbboponngpmioapekmkajmffefaacld`.
+- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/dusk-wallet/) lists **Hein Dauven**, Dusk's CTO, as the publisher and marks the extension **Experimental**. The listing URL ends in `/addon/dusk-wallet/`.
 
 Developers integrating wallet connections should use [Dusk Connect](/developer/integrations/dusk-connect/). Extension-specific development details are in [Dusk Wallet Integration](/developer/integrations/wallet-extension/).
 
@@ -51,7 +51,7 @@ For specific workflows, see [node wallet setup](/operator/guides/node-wallet-set
 
 ## Wallet safety
 
-- Install wallet extensions only from verified listings and check the publisher.
+- Check the publisher against the [official Dusk Wallet listings](#dusk-wallet) before installing the extension.
 - Never share a recovery phrase or private key.
 - Review every connection, signature, and transaction request before approving it.
 - Evaluate community software independently before storing funds or granting account access.
