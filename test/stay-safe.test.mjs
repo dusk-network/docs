@@ -58,3 +58,34 @@ test("no built page ships the client-side account checker", async () => {
     );
   }
 });
+
+test("Stay safe warns about the scams that use Dusk's name", async () => {
+  const page = await readBuilt("learn/stay-safe/index.html");
+  const section = page.match(
+    /<h2 id="known-scams">[\s\S]*?(?=<h2 id="how-to-spot-impersonation">)/,
+  )?.[0];
+
+  assert.ok(section, "the Known scams section must come before How to spot impersonation");
+
+  const text = section.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+
+  assert.match(
+    text,
+    /There is no Dusk airdrop, no early-supporter rewards program, and no token claim page\. Any site that offers one is a scam/,
+  );
+  assert.match(text, /Dusk does not publish on Medium\./);
+  assert.match(text, /The only official Discord invite is discord\.gg\/dusk-official\./);
+  assert.match(section, /<a href="https:\/\/dusk\.network\/links\/"/);
+  assert.match(section, /<a href="#official-channels"/);
+});
+
+test("every Discord invite in the docs is the official one", async () => {
+  const invite = /discord(?:app)?\.(?:gg|com\/invite)\/([\w-]+)/gi;
+  const codes = new Set();
+
+  for (const path of await builtTextFiles()) {
+    for (const [, code] of (await readBuilt(path)).matchAll(invite)) codes.add(code);
+  }
+
+  assert.deepEqual([...codes], ["dusk-official"]);
+});
