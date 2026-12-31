@@ -51,7 +51,7 @@ For specific workflows, see [node wallet setup](/operator/guides/node-wallet-set
 
 ## Wallet safety
 
-- Check the publisher against the [official Dusk Wallet listings](#dusk-wallet) before installing the extension.
+- Install wallet extensions only from their official store listings. For Dusk Wallet, check the publisher against the [listings above](#dusk-wallet).
 - Never share a recovery phrase or private key.
 - Review every connection, signature, and transaction request before approving it.
 - Evaluate community software independently before storing funds or granting account access.

@@ -46,12 +46,12 @@ test("permanent Cloudflare redirects match the static fallback for both URL form
   }
 
   const rules = read("deploy/redirects").trim().split(/\r?\n/);
+  const expectedRules = [];
   for (const [source, target] of Object.entries(expected)) {
     assert.equal(config.redirects[source], target, source);
-    for (const path of [source, source + "/"]) {
-      assert.ok(rules.includes(path + " " + target + " 301"), path);
-    }
+    expectedRules.push(source + " " + target + " 301", source + "/ " + target + " 301");
   }
+  assert.deepEqual([...rules].sort(), [...expectedRules].sort());
 });
 
 test("the DuskEVM reference separates testnet settings from planned mainnet", () => {
@@ -79,7 +79,7 @@ test("the DuskEVM reference separates testnet settings from planned mainnet", ()
 test("ecosystem listings distinguish testnet use from announced integration work", () => {
   const ecosystem = text(page("/learn/ecosystem/"));
   assert.match(ecosystem, /Pieswap[^.]*DuskEVM Testnet/i);
-  assert.match(ecosystem, /Chainlink[^.]*announced[^.]*DuskEVM/i);
+  assert.match(ecosystem, /Chainlink[^.]*announced integration work involving Chainlink technology/i);
 });
 
 test("whitepaper links use the current 2024 revision", () => {
