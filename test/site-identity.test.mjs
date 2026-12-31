@@ -9,6 +9,15 @@ const readBuilt = (path, encoding = "utf8") => readFile(new URL(path, dist), enc
 const homepage = await readBuilt("index.html");
 const innerPage = await readBuilt("use/wallets/index.html");
 
+// Every built documentation page, by path. Redirect stubs have no layout, so they are left out.
+const pages = new Map();
+for (const file of await readdir(dist, { recursive: true })) {
+  if (!file.endsWith(".html")) continue;
+  const path = file.replaceAll("\\", "/");
+  const html = await readBuilt(path);
+  if (!/<meta http-equiv="refresh"/.test(html)) pages.set(path, html);
+}
+
 const titles = (html) => [...html.matchAll(/<title>(.*?)<\/title>/g)].map(([, title]) => title);
 const metaContents = (html, key) =>
   [...html.matchAll(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`, "g"))].map(
@@ -18,17 +27,28 @@ const jsonLd = (html) =>
   [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) =>
     JSON.parse(json),
   );
+const jsonLdTypes = (html) =>
+  jsonLd(html)
+    .flat()
+    .flatMap((entry) => entry["@graph"] ?? [entry])
+    .flatMap((node) => node["@type"]);
+
+test("the checks below cover the built documentation pages", () => {
+  assert.ok(pages.size > 50, `found only ${pages.size} pages`);
+  assert.ok(pages.has("index.html"));
+  assert.ok(pages.has("use/wallets/index.html"));
+});
 
 test("page titles and Open Graph metadata name the site Dusk Docs", () => {
   assert.deepEqual(titles(homepage), ["Dusk Docs | Use, Build and Operate on Dusk"]);
   assert.deepEqual(titles(innerPage), ["Wallets | Dusk Docs"]);
 
-  for (const html of [homepage, innerPage]) {
-    assert.deepEqual(metaContents(html, "og:site_name"), ["Dusk Docs"]);
+  for (const [path, html] of pages) {
+    assert.deepEqual(metaContents(html, "og:site_name"), ["Dusk Docs"], path);
   }
 });
 
-test("only the homepage describes the WebSite", async () => {
+test("only the homepage describes the WebSite", () => {
   assert.deepEqual(jsonLd(homepage), [
     {
       "@context": "https://schema.org",
@@ -42,10 +62,9 @@ test("only the homepage describes the WebSite", async () => {
     },
   ]);
 
-  for (const path of await readdir(dist, { recursive: true })) {
-    if (!path.endsWith(".html") || path === "index.html") continue;
-    const html = await readBuilt(path.replaceAll("\\", "/"));
-    assert.doesNotMatch(html, /application\/ld\+json/, `${path} has structured data`);
+  for (const [path, html] of pages) {
+    if (path === "index.html") continue;
+    assert.ok(!jsonLdTypes(html).includes("WebSite"), `${path} also describes the WebSite`);
   }
 });
 
@@ -62,32 +81,47 @@ test("the header still reads DOCS next to the light and dark logos", () => {
   }
 });
 
-test("social image descriptions spell onchain as one word", () => {
-  for (const html of [homepage, innerPage]) {
+test("social image descriptions match the text in the images", () => {
+  for (const [path, html] of pages) {
     for (const key of ["og:image:alt", "twitter:image:alt"]) {
-      assert.deepEqual(metaContents(html, key), ["Dusk - Regulated markets, settled onchain"]);
+      assert.deepEqual(
+        metaContents(html, key),
+        ["Dusk - Regulated markets, settled in seconds"],
+        path,
+      );
     }
   }
 });
 
 test("every page links each icon once", () => {
-  for (const html of [homepage, innerPage]) {
-    const icons = html.match(/<link [^>]*rel="[^"]*icon"[^>]*>/g).map((tag) =>
-      Object.fromEntries([...tag.matchAll(/([a-z]+)="([^"]*)"/g)].map(([, key, value]) => [key, value])),
-    );
+  for (const [path, html] of pages) {
+    const icons = html
+      .match(/<link [^>]*rel="[^"]*icon"[^>]*>/g)
+      .map((tag) =>
+        Object.fromEntries(
+          [...tag.matchAll(/([a-z]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]),
+        ),
+      );
 
-    assert.deepEqual(icons, [
-      { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon.png" },
-      { rel: "icon", type: "image/svg+xml", sizes: "any", href: "/favicon.svg" },
-      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
-      { rel: "shortcut icon", href: "/favicon.ico", type: "image/x-icon" },
-    ]);
+    assert.deepEqual(
+      icons,
+      [
+        { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon.png" },
+        { rel: "icon", type: "image/svg+xml", sizes: "any", href: "/favicon.svg" },
+        { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+        { rel: "shortcut icon", href: "/favicon.ico", type: "image/x-icon" },
+      ],
+      path,
+    );
   }
 });
 
 // The icon must stay readable on any search-result background: a dark mark on its own light disc.
 async function assertDarkMarkOnLightDisc(image, size) {
-  const { data, info } = await sharp(image).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(image)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
   assert.deepEqual([info.width, info.height], [size, size]);
 
   let mark = 0;

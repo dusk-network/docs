@@ -98,7 +98,7 @@ export default defineConfig({
 					tag: "meta",
 					attrs: {
 						property: "og:image:alt",
-						content: "Dusk - Regulated markets, settled onchain",
+						content: "Dusk - Regulated markets, settled in seconds",
 					},
 				},
 				{
@@ -112,7 +112,7 @@ export default defineConfig({
 					tag: "meta",
 					attrs: {
 						name: "twitter:image:alt",
-						content: "Dusk - Regulated markets, settled onchain",
+						content: "Dusk - Regulated markets, settled in seconds",
 					},
 				},
 				// Adding google analytics
