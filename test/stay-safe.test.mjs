@@ -73,7 +73,7 @@ test("Stay safe warns about the scams that use Dusk's name", async () => {
     text,
     /There is no Dusk airdrop, no early-supporter rewards program, and no token claim page\. Any site that offers one is a scam/,
   );
-  assert.match(text, /Dusk has no official Medium account or publication\./);
+  assert.match(text, /Dusk does not publish on Medium\./);
   assert.match(text, /The only official Discord invite is discord\.gg\/dusk-official\./);
   assert.match(section, /<a href="https:\/\/dusk\.network\/links\/"/);
   assert.match(section, /<a href="#official-channels"/);
