@@ -30,7 +30,7 @@ Use cases and features include:
 - [Native issuance](/learn/tokenization-comparison) of digital securities such as equity, debt, and structured products.
 - Support for post-trade infrastructure, with Dusk acting as a compliant CSD under the DLT-TSS license.
 - Enforcement of access and identity controls, including allowlists and decentralized identity systems.
-- Advanced governance features, including forced transfers, shareholder registries, and on-chain voting mechanisms.
+- Advanced governance features, including forced transfers, shareholder registries, and onchain voting mechanisms.
 
 
 ## Nocturne Testnet

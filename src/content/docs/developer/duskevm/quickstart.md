@@ -113,4 +113,4 @@ Open the contract in Blockscout and select **Verify & Publish**. Use the compile
 
 Blockscout also supports automated verification from [Foundry](https://docs.blockscout.com/devs/verification/foundry-verification) and [Hardhat](https://docs.blockscout.com/devs/verification/hardhat-verification-plugin).
 
-Before deploying to mainnet, review the [DuskEVM network and compatibility reference](/developer/duskevm/reference/).
+For network settings, fees, and finality, see the [DuskEVM reference](/developer/duskevm/reference/).

@@ -57,7 +57,7 @@ The build produces two WASM files from the same Rust source:
 
 | Artifact | Path |
 |---|---|
-| On-chain contract | `target/contract/wasm32-unknown-unknown/release/dusk_counter.wasm` |
+| Onchain contract | `target/contract/wasm32-unknown-unknown/release/dusk_counter.wasm` |
 | Off-chain data driver | `target/data-driver/wasm32-unknown-unknown/release/dusk_counter.wasm` |
 
 `schema` lists the exported functions and registered events. `verify` checks both WASM artifacts and prints the contract hash.
@@ -82,7 +82,7 @@ Keep the `0x` prefix when an SDK expects prefixed hex. Remove it for `rusk-walle
 
 Install [Rusk Wallet 0.3.0 or later](https://github.com/dusk-network/rusk/releases?q=rusk+wallet&expanded=true), configure it for testnet, and make sure a public account has enough testnet DUSK for deployment. [Request funds from the testnet faucet](/developer/faucet/) if needed. The commands below target testnet explicitly and use the wallet's first address by default; add `--address <ADDRESS>` to use another funded address. Testnet DUSK has no monetary value.
 
-Deploy the on-chain artifact with a nonce you have not used for the same contract and account:
+Deploy the onchain artifact with a nonce you have not used for the same contract and account:
 
 ```bash
 rusk-wallet --network testnet contract-deploy \

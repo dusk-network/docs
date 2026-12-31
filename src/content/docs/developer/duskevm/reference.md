@@ -5,16 +5,18 @@ description: Network configuration, transaction behavior, fees, finality, and EV
 
 ## Networks
 
-| Field | Mainnet | Testnet | Devnet |
+Use **DuskEVM Testnet** (chain ID `745`) for development. **DuskEVM Mainnet** (chain ID `744`, `0x2e8`) is planned and is not live. Its RPC and explorer URLs are listed for reference only.
+
+| Field | Testnet | Devnet | Mainnet (planned) |
 |---|---|---|---|
-| Chain ID | `744` | `745` | `310` |
+| Chain ID | `745` | `310` | `744` |
 | Gas token | DUSK (18 decimals) | DUSK (18 decimals) | DUSK (18 decimals) |
-| HTTPS RPC | `https://rpc.evm.dusk.network` | `https://rpc.testnet.evm.dusk.network` | `https://rpc.devnet.evm.dusk.network` |
-| WSS RPC | `wss://wss.evm.dusk.network` | `wss://wss.testnet.evm.dusk.network` | `wss://wss.devnet.evm.dusk.network` |
-| Explorer | `https://explorer.evm.dusk.network` | `https://explorer.testnet.evm.dusk.network` | `https://explorer.devnet.evm.dusk.network` |
+| HTTPS RPC | `https://rpc.testnet.evm.dusk.network` | `https://rpc.devnet.evm.dusk.network` | `https://rpc.evm.dusk.network` |
+| WSS RPC | `wss://wss.testnet.evm.dusk.network` | `wss://wss.devnet.evm.dusk.network` | `wss://wss.evm.dusk.network` |
+| Explorer | `https://explorer.testnet.evm.dusk.network` | `https://explorer.devnet.evm.dusk.network` | `https://explorer.evm.dusk.network` |
 | Target block time | ~2 seconds | ~2 seconds | ~2 seconds |
 
-Use `eth_chainId` before signing or submitting a transaction. Mainnet returns `0x2e8`, testnet returns `0x2e9`, and devnet returns `0x136`.
+Check `eth_chainId` before signing or submitting a transaction. Expect `0x2e9` on Testnet and `0x136` on Devnet.
 
 ## Transaction handling
 

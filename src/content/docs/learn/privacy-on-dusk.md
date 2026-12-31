@@ -11,7 +11,7 @@ Dusk provides privacy-preserving infrastructure for regulated onchain finance. I
 | --- | --- |
 | [Phoenix](/learn/deep-dive/duskds-tx-models/) | Shielded DUSK balances and transfers, using encrypted notes and zero-knowledge proofs to verify transactions without exposing private transfer details. |
 | [Hedger](https://dusk.network/news/hedger-confidential-duskevm) | Confidential balances and transfer amounts for DuskEVM applications, with support for authorized auditing. |
-| [Citadel 2](/developer/digital-identity/protocol/) | Private credentials that let users prove possession of a valid license without publishing personal attributes or revealing which license they used. |
+| [Citadel](/developer/digital-identity/protocol/) | Private credentials that let users prove possession of a valid license without publishing personal attributes or revealing which license they used. |
 | [XSC](https://dusk.network/use-cases/confidential-security-tokens) | A confidential security-contract standard for tokenized securities, combining privacy with asset-specific eligibility and transfer rules. |
 
 ## Privacy-preserving smart contracts
@@ -28,7 +28,7 @@ The contract design determines which information remains private and which infor
 
 Selective disclosure lets a user reveal specific information or prove a condition without exposing all underlying data.
 
-Phoenix includes viewing capabilities for shielded information. Hedger supports authorized transaction auditing. Citadel 2 lets users prove credential possession and disclose information according to a service's requirements.
+Phoenix includes viewing capabilities for shielded information. Hedger supports authorized transaction auditing. Citadel lets users prove credential possession and disclose information according to a service's requirements.
 
 Each application defines who can access information and what that access covers.
 
@@ -51,4 +51,4 @@ Yes. Disclosure mechanisms can give authorized parties access to information tha
 - [Transaction models](/learn/deep-dive/duskds-tx-models/)
 - [Cryptography](/learn/cryptography/)
 - [DuskEVM](/learn/dusk-evm/)
-- [Citadel 2](/developer/digital-identity/protocol/)
+- [Citadel](/developer/digital-identity/protocol/)

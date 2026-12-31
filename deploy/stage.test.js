@@ -43,7 +43,7 @@ afterEach(() => {
 });
 
 describe("deploy/stage.js", () => {
-  it("replaces stale site files with the build and writes deploy/headers as _headers", () => {
+  it("replaces stale site files with the build and writes the Cloudflare headers and redirects", () => {
     const build = validBuild();
     const site = makeDir({ "stale.html": "old" });
 
@@ -52,11 +52,16 @@ describe("deploy/stage.js", () => {
       "404.html",
       "_astro/app.abc.js",
       "_headers",
+      "_redirects",
       "index.html",
       "robots.txt",
       "sitemap.xml",
     ]);
     assert.equal(readFileSync(join(site, "_headers"), "utf8"), readFileSync(HEADERS, "utf8"));
+    assert.equal(
+      readFileSync(join(site, "_redirects"), "utf8"),
+      readFileSync(new URL("redirects", import.meta.url), "utf8"),
+    );
   });
 
   it("refuses builds containing Cloudflare control files without touching the existing site", () => {
@@ -96,8 +101,8 @@ describe("deploy/stage.js", () => {
     assert.deepEqual(listFiles(site), ["index.html"]);
 
     assert.throws(
-      () => stage(validBuild(), site, HEADERS, { maxAssetFiles: 5 }),
-      /has 5 files \(\+ _headers\), over Cloudflare's 5-file limit/,
+      () => stage(validBuild(), site, HEADERS, { maxAssetFiles: 6 }),
+      /has 5 files \(\+ _headers and _redirects\), over Cloudflare's 6-file limit/,
     );
     assert.deepEqual(listFiles(site), ["index.html"]);
   });
