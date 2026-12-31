@@ -29,7 +29,7 @@ test("Stay safe takes the old page's place in the sidebar and sitemap", async ()
   const page = await readBuilt("learn/stay-safe/index.html");
   const sitemap = await readBuilt("sitemap-0.xml");
 
-  assert.match(page, /<title>Stay safe \| DOCS<\/title>/);
+  assert.match(page, /<title>Stay safe \| Dusk Docs<\/title>/);
   assert.match(
     page,
     /Trust and Community[\s\S]*?<a href="\/learn\/stay-safe" aria-current="page"[^>]*>\s*<span[^>]*>Stay Safe<\/span>[\s\S]*?<a href="\/learn\/community"/,

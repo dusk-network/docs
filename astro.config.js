@@ -46,11 +46,14 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
-			title: "DOCS",
+			title: "Dusk Docs",
 			favicon: "/favicon.ico",
 			logo: {
 				light: "./src/assets/logo-light.svg",
 				dark: "./src/assets/logo-dark.svg",
+			},
+			components: {
+				SiteTitle: "./src/components/SiteTitle.astro",
 			},
 			social: [
 				{ icon: "github", label: "GitHub", href: "https://github.com/dusk-network" },
@@ -71,6 +74,19 @@ export default defineConfig({
 			sidebar: siteSidebar,
 			plugins: [starlightLinksValidator()],
 			head: [
+				// Starlight already links favicon.ico from the `favicon` option above.
+				{
+					tag: "link",
+					attrs: { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon.png" },
+				},
+				{
+					tag: "link",
+					attrs: { rel: "icon", type: "image/svg+xml", sizes: "any", href: "/favicon.svg" },
+				},
+				{
+					tag: "link",
+					attrs: { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+				},
 				{
 					tag: "meta",
 					attrs: {
@@ -82,7 +98,7 @@ export default defineConfig({
 					tag: "meta",
 					attrs: {
 						property: "og:image:alt",
-						content: "Dusk - Regulated markets, settled on-chain",
+						content: "Dusk - Regulated markets, settled in seconds",
 					},
 				},
 				{
@@ -96,7 +112,7 @@ export default defineConfig({
 					tag: "meta",
 					attrs: {
 						name: "twitter:image:alt",
-						content: "Dusk - Regulated markets, settled on-chain",
+						content: "Dusk - Regulated markets, settled in seconds",
 					},
 				},
 				// Adding google analytics
